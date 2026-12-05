@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CarVision | Beyond The Drive</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+<!-- CarVision AI Chatbot -->
+
+<div class="chatbot-container">
+
+    <button id="chatbotToggle" class="chatbot-toggle">
+        ✦
+    </button>
+
+    <div id="chatbotWindow" class="chatbot-window hidden">
+
+        <div class="chatbot-header">
+
+            <div>
+                <h3>CarVision AI</h3>
+                <p>Your Smart Car Assistant</p>
+            </div>
+
+            <button id="closeChat">×</button>
+
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+
+            <div class="bot-message">
+                Hello! I'm CarVision AI.
+                I can help you explore cars, compare models,
+                and find the right car for your needs.
+                How can I help you today?
+            </div>
+
+        </div>
+
+        <div class="chat-suggestions">
+
+            <button class="suggestion">Recommend a car</button>
+
+            <button class="suggestion">Compare cars</button>
+
+            <button class="suggestion">Electric cars</button>
+
+        </div>
+
+        <div class="chat-input-area">
+
+            <input
+                type="text"
+                id="chatInput"
+                placeholder="Ask me anything..."
+            >
+
+            <button id="sendMessage">➤</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/chatbot.js"></script>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            CAR<span>VISION</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+
+        
+        </nav>
+
+        <a href="signup.html" class="nav-button">Sign Up</a>
+
+    </header>
+
+
+    <!-- Hero Section --> 
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p class="hero-label">
+                THE FUTURE OF CAR DISCOVERY
+            </p>
+
+            <h1>
+                FIND YOUR<br>
+                PERFECT <span>CAR.</span>
+            </h1>
+
+            <p class="hero-description">
+                Discover, compare, and find the perfect car
+                with the power of intelligent technology.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button class="primary-btn" onclick="exploreCars()">
+                    Explore Cars →
+                </button>
+
+            </div>
+
+        </div>
+        <!-- Animated Cars -->
+        <div class="hero-car">
+         <img id="heroCarImage" src="images/sunny.png" alt="Featured Car">
+        </div>
+
+        <div class="hero-tag">
+            SMARTER DECISIONS. BETTER JOURNEYS.
+        </div>
+
+    </section>
+
+
+    <!-- Statistics Section -->
+
+    <section class="statistics">
+
+        <div class="stat-item">
+
+            <h2>150+</h2>
+
+            <p>Car Models</p>
+
+        </div>
+
+
+        <div class="stat-item">
+
+            <h2>25+</h2>
+
+            <p>Car Brands</p>
+
+        </div>
+
+
+        <div class="stat-item">
+
+            <h2>AI</h2>
+
+            <p>Smart Recommendations</p>
+
+        </div>
+
+    </section>
+
+
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>

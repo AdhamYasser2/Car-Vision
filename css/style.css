@@ -1,0 +1,1099 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #080D18;
+    color: #F4F7FB;
+}
+
+/* Navigation */
+
+.navbar {
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    background-color: #080D18;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #00D4FF;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #AAB4C5;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #00D4FF;
+}
+
+.nav-button {
+    padding: 12px 25px;
+    background: #00D4FF;
+    color: #080D18;
+    border: none;
+    border-radius: 5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Hero Section */
+
+.hero {
+    min-height: 600px;
+    padding: 120px 8%;
+    position: relative;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 50%,
+            #123454 0%,
+            #080D18 65%
+        );
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-label {
+    color: #00D4FF;
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: 75px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -3px;
+}
+
+.hero h1 span {
+    color: #00D4FF;
+}
+
+.hero-description {
+    color: #AAB4C5;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-top: 25px;
+    max-width: 450px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 16px 25px;
+    border-radius: 5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.primary-btn {
+    background: #00D4FF;
+    border: none;
+    color: #080D18;
+}
+
+.secondary-btn {
+    background: transparent;
+    border: 1px solid #53647B;
+    color: white;
+}
+
+.hero-tag {
+    position: absolute;
+    right: 8%;
+    bottom: 55px;
+    color: #718096;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* Statistics */
+
+.statistics {
+    display: flex;
+    justify-content: space-around;
+    padding: 55px 8%;
+    background-color: #101D32;
+    text-align: center;
+}
+
+.stat-item h2 {
+    color: #00D4FF;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.stat-item p {
+    color: #AAB4C5;
+    font-size: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 20px 5%;
+        height: auto;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        padding: 90px 6%;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .statistics {
+        flex-wrap: wrap;
+        gap: 35px;
+    }
+
+    .hero-tag {
+        display: none;
+    }
+
+}
+/* Cars Page */
+
+.cars-header {
+    text-align: center;
+    padding: 80px 20px 40px;
+}
+
+.cars-header p {
+    color: #00D4FF;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.cars-header h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.cars-header h1 span {
+    color: #00D4FF;
+}
+
+.cars-header h3 {
+    color: #AAB4C5;
+    font-weight: 400;
+}
+
+
+/* Search Section */
+
+.search-section {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 30px 8%;
+    flex-wrap: wrap;
+}
+
+.search-section input,
+.search-section select {
+    padding: 15px;
+    width: 280px;
+    background: #101D32;
+    border: 1px solid #263B55;
+    color: white;
+    border-radius: 5px;
+}
+
+.search-section button {
+    padding: 15px 30px;
+    background: #00D4FF;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+/* Cars Cards */
+
+.cars-section {
+    padding: 40px 8%;
+}
+
+.cars-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.car-card {
+    background: #101D32;
+    border: 1px solid #263B55;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.car-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.car-info {
+    padding: 20px;
+}
+
+.car-info h2 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.car-info p {
+    color: #AAB4C5;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.car-price {
+    color: #00D4FF !important;
+    font-size: 20px !important;
+    font-weight: bold;
+}
+
+.car-category {
+    display: inline-block;
+    padding: 6px 12px;
+    background: #18334B;
+    color: #00D4FF;
+    border-radius: 4px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.car-info button {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid #00D4FF;
+    color: #00D4FF;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.car-info button:hover {
+    background: #00D4FF;
+    color: #080D18;
+}
+
+@media (max-width: 900px) {
+    .cars-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .cars-container {
+        grid-template-columns: 1fr;
+    }
+
+    .cars-header h1 {
+        font-size: 38px;
+    }
+}
+/* Sign Up Page */
+
+.signup-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #101820;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+.signup-card {
+    background: #1c2935;
+    width: 350px;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.signup-card .logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 25px;
+}
+
+.signup-card .logo span {
+    color: #00c2ff;
+}
+
+.signup-card h1 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.signup-card p {
+    color: #aab7c4;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    color: white;
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #405363;
+    border-radius: 7px;
+    background: #101820;
+    color: white;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: #00c2ff;
+}
+
+.signup-card button {
+    width: 100%;
+    padding: 13px;
+    background: #00c2ff;
+    color: #101820;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.signup-card button:hover {
+    background: #009dcc;
+}
+/* Authentication Pages */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #080D18;
+    font-family: 'Inter', sans-serif;
+    padding: 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: #101D32;
+    padding: 35px;
+    border: 1px solid #263B55;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+}
+
+.auth-logo {
+    text-align: center;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.auth-logo span {
+    color: #00D4FF;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: #AAB4C5;
+    margin-bottom: 25px;
+}
+
+.auth-tabs {
+    display: flex;
+    background: #080D18;
+    padding: 5px;
+    border-radius: 7px;
+    margin-bottom: 25px;
+}
+
+.auth-tabs button {
+    width: 50%;
+    padding: 11px;
+    border: none;
+    background: transparent;
+    color: #AAB4C5;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.auth-tabs button.active {
+    background: #00D4FF;
+    color: #080D18;
+}
+
+.auth-card h1 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.auth-description {
+    color: #AAB4C5;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.auth-input {
+    margin-bottom: 18px;
+}
+
+.auth-input label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.auth-input input {
+    width: 100%;
+    padding: 13px;
+    background: #080D18;
+    border: 1px solid #263B55;
+    border-radius: 6px;
+    color: white;
+    outline: none;
+}
+
+.auth-input input:focus {
+    border-color: #00D4FF;
+}
+
+.auth-submit {
+    width: 100%;
+    padding: 14px;
+    background: #00D4FF;
+    color: #080D18;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.auth-submit:hover {
+    background: #009dcc;
+}
+
+.auth-message {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 25px 18px;
+    }
+}
+/* Car Details Page */
+
+.details-section {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: 80px 8%;
+    min-height: 600px;
+}
+
+.details-image {
+    flex: 1;
+    background: #101D32;
+    border: 1px solid #263B55;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.details-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: contain;
+}
+
+.details-info {
+    flex: 1;
+}
+
+.details-info h1 {
+    font-size: 40px;
+    margin: 20px 0;
+}
+
+.details-info > p {
+    color: #AAB4C5;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.details-info h2 {
+    color: #00D4FF;
+    margin-bottom: 25px;
+}
+
+.specifications {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.specifications div {
+    background: #101D32;
+    padding: 18px;
+    border: 1px solid #263B55;
+    border-radius: 7px;
+}
+
+.specifications span {
+    color: #AAB4C5;
+    font-size: 13px;
+}
+
+.specifications h3 {
+    margin-top: 8px;
+    font-size: 16px;
+}
+
+@media(max-width: 768px) {
+
+    .details-section {
+        flex-direction: column;
+        padding: 40px 6%;
+    }
+
+    .details-info h1 {
+        font-size: 30px;
+    }
+
+    .details-image img {
+        height: 250px;
+    }
+
+}
+/* Test Drive Booking Page */
+
+.booking-card {
+    width: 100%;
+    max-width: 480px;
+    background: #101D32;
+    padding: 35px;
+    border: 1px solid #263B55;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.4);
+    margin: 30px 0;
+}
+
+.booking-card h1 {
+    text-align: center;
+    font-size: 27px;
+    margin: 15px 0 10px;
+}
+
+.booking-description {
+    text-align: center;
+    color: #AAB4C5;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.selected-car {
+    background: #080D18;
+    border: 1px solid #00D4FF;
+    border-radius: 7px;
+    padding: 18px;
+    margin-bottom: 25px;
+}
+
+.selected-car span {
+    color: #AAB4C5;
+    font-size: 13px;
+}
+
+.selected-car h3 {
+    color: #00D4FF;
+    margin: 8px 0;
+}
+
+.selected-car p {
+    color: white;
+    font-weight: bold;
+}
+
+.booking-card .auth-input select,
+.booking-card .auth-input textarea {
+    width: 100%;
+    padding: 13px;
+    background: #080D18;
+    border: 1px solid #263B55;
+    border-radius: 6px;
+    color: white;
+    font-family: inherit;
+    outline: none;
+}
+
+.booking-card .auth-input select:focus,
+.booking-card .auth-input textarea:focus {
+    border-color: #00D4FF;
+}
+
+.booking-card .auth-input textarea {
+    resize: vertical;
+}
+
+.booking-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.booking-checkbox input {
+    margin-top: 4px;
+    accent-color: #00D4FF;
+}
+
+.booking-checkbox label {
+    color: #AAB4C5;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media(max-width: 480px) {
+    .booking-card {
+        padding: 25px 18px;
+    }
+}
+/* CarVision AI Chatbot */
+
+.chatbot-container {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1000;
+}
+
+/* Chat Button */
+
+.chatbot-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #00D4FF;
+    color: #080D18;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0,212,255,.3);
+}
+
+/* Chat Window */
+
+.chatbot-window {
+    position: absolute;
+    bottom: 75px;
+    right: 0;
+    width: 350px;
+    height: 480px;
+    background: #101D32;
+    border: 1px solid #263B55;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 35px rgba(0,0,0,.5);
+}
+
+.hidden {
+    display: none;
+}
+
+/* Header */
+
+.chatbot-header {
+    background: #080D18;
+    padding: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #263B55;
+}
+
+.chatbot-header h3 {
+    color: #00D4FF;
+    margin-bottom: 5px;
+}
+
+.chatbot-header p {
+    color: #AAB4C5;
+    font-size: 12px;
+}
+
+.chatbot-header button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* Messages */
+
+.chat-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bot-message,
+.user-message {
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 85%;
+}
+
+.bot-message {
+    background: #18334B;
+    color: white;
+    align-self: flex-start;
+}
+
+.user-message {
+    background: #00D4FF;
+    color: #080D18;
+    align-self: flex-end;
+}
+
+/* Suggestions */
+
+.chat-suggestions {
+    display: flex;
+    gap: 7px;
+    padding: 10px;
+    overflow-x: auto;
+}
+
+.suggestion {
+    white-space: nowrap;
+    background: transparent;
+    border: 1px solid #00D4FF;
+    color: #00D4FF;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* Input */
+
+.chat-input-area {
+    display: flex;
+    padding: 12px;
+    gap: 8px;
+    border-top: 1px solid #263B55;
+}
+
+.chat-input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px;
+    background: #080D18;
+    border: 1px solid #263B55;
+    border-radius: 6px;
+    color: white;
+    outline: none;
+}
+
+.chat-input-area button {
+    width: 40px;
+    background: #00D4FF;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+@media(max-width: 480px) {
+    .chatbot-window {
+        width: calc(100vw - 40px);
+        right: -10px;
+        height: 450px;
+    }
+}/* CarVision AI Chatbot */
+
+.chatbot-container {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1000;
+}
+
+/* Chat Button */
+
+.chatbot-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #00D4FF;
+    color: #080D18;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0,212,255,.3);
+}
+
+/* Chat Window */
+
+.chatbot-window {
+    position: absolute;
+    bottom: 75px;
+    right: 0;
+    width: 350px;
+    height: 480px;
+    background: #101D32;
+    border: 1px solid #263B55;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 35px rgba(0,0,0,.5);
+}
+
+.hidden {
+    display: none;
+}
+
+/* Header */
+
+.chatbot-header {
+    background: #080D18;
+    padding: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #263B55;
+}
+
+.chatbot-header h3 {
+    color: #00D4FF;
+    margin-bottom: 5px;
+}
+
+.chatbot-header p {
+    color: #AAB4C5;
+    font-size: 12px;
+}
+
+.chatbot-header button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* Messages */
+
+.chat-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bot-message,
+.user-message {
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 85%;
+}
+
+.bot-message {
+    background: #18334B;
+    color: white;
+    align-self: flex-start;
+}
+
+.user-message {
+    background: #00D4FF;
+    color: #080D18;
+    align-self: flex-end;
+}
+
+/* Suggestions */
+
+.chat-suggestions {
+    display: flex;
+    gap: 7px;
+    padding: 10px;
+    overflow-x: auto;
+}
+
+.suggestion {
+    white-space: nowrap;
+    background: transparent;
+    border: 1px solid #00D4FF;
+    color: #00D4FF;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* Input */
+
+.chat-input-area {
+    display: flex;
+    padding: 12px;
+    gap: 8px;
+    border-top: 1px solid #263B55;
+}
+
+.chat-input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px;
+    background: #080D18;
+    border: 1px solid #263B55;
+    border-radius: 6px;
+    color: white;
+    outline: none;
+}
+
+.chat-input-area button {
+    width: 40px;
+    background: #00D4FF;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+@media(max-width: 480px) {
+    .chatbot-window {
+        width: calc(100vw - 40px);
+        right: -10px;
+        height: 450px;
+    }
+}
+/* Animated Hero Cars */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 570px;
+}
+
+.hero-car {
+    position: absolute;
+    right: 3%;
+    bottom: 40px;
+    width: 43%;
+    max-width: 600px;
+    z-index: 1;
+}
+
+.hero-car img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    opacity: 1;
+    transform: translateX(0);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.hero-car img.changing {
+    opacity: 0;
+    transform: translateX(40px);
+}
+
+@media (max-width: 768px) {
+    .hero-car {
+        width: 65%;
+        right: 5%;
+        bottom: 10px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+}

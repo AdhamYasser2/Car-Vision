@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CarVision | Book a Test Drive</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- CarVision AI Chatbot -->
+
+<div class="chatbot-container">
+
+    <button id="chatbotToggle" class="chatbot-toggle">
+        ✦
+    </button>
+
+    <div id="chatbotWindow" class="chatbot-window hidden">
+
+        <div class="chatbot-header">
+
+            <div>
+                <h3>CarVision AI</h3>
+                <p>Your Smart Car Assistant</p>
+            </div>
+
+            <button id="closeChat">×</button>
+
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+
+            <div class="bot-message">
+                Hello! I'm CarVision AI.
+                I can help you explore cars, compare models,
+                and find the right car for your needs.
+                How can I help you today?
+            </div>
+
+        </div>
+
+        <div class="chat-suggestions">
+
+            <button class="suggestion">Recommend a car</button>
+
+            <button class="suggestion">Compare cars</button>
+
+            <button class="suggestion">Electric cars</button>
+
+        </div>
+
+        <div class="chat-input-area">
+
+            <input
+                type="text"
+                id="chatInput"
+                placeholder="Ask me anything..."
+            >
+
+            <button id="sendMessage">➤</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/chatbot.js"></script>
+
+<body class="auth-page">
+
+    <div class="booking-card">
+
+        <div class="auth-logo">CAR<span>VISION</span></div>
+
+        <h1>Book a Test Drive</h1>
+
+        <p class="booking-description">
+            Fill in your information and choose your preferred test drive appointment.
+        </p>
+
+        <!-- Selected Car -->
+
+        <div class="selected-car">
+            <span>Selected Car</span>
+            <h3 id="selectedCarName"></h3>
+            <p id="selectedCarPrice"></p>
+        </div>
+
+
+        <!-- Booking Form -->
+
+        <form id="testDriveForm">
+
+            <div class="auth-input">
+                <label>Full Name</label>
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Enter your full name"
+                    required>
+            </div>
+
+
+            <div class="auth-input">
+                <label>Email</label>
+                <input
+                    type="email"
+                    id="customerEmail"
+                    placeholder="Enter your email"
+                    required>
+            </div>
+
+
+            <div class="auth-input">
+                <label>Phone Number</label>
+                <input
+                    type="tel"
+                    id="customerPhone"
+                    placeholder="Enter your phone number"
+                    pattern="[0-9]{11}"
+                    maxlength="11"
+                    required>
+            </div>
+
+
+            <div class="auth-input">
+                <label>Preferred Date</label>
+                <input
+                    type="date"
+                    id="testDate"
+                    required>
+            </div>
+
+
+            <div class="auth-input">
+                <label>Preferred Time</label>
+
+                <select id="testTime" required>
+                    <option value="">Select a time</option>
+                    <option value="10:00 AM">10:00 AM</option>
+                    <option value="12:00 PM">12:00 PM</option>
+                    <option value="02:00 PM">02:00 PM</option>
+                    <option value="04:00 PM">04:00 PM</option>
+                    <option value="06:00 PM">06:00 PM</option>
+                </select>
+            </div>
+
+
+            <div class="auth-input">
+                <label>Choose Showroom</label>
+
+                <select id="showroom" required>
+                    <option value="">Select a showroom</option>
+                    <option value="Nasr City">Nasr City</option>
+                    <option value="New Cairo">New Cairo</option>
+                    <option value="6th of October">6th of October</option>
+                    <option value="Alexandria">Alexandria</option>
+                </select>
+            </div>
+
+
+            <div class="auth-input">
+                <label>Special Requests (Optional)</label>
+
+                <textarea
+                    id="specialRequests"
+                    placeholder="Any additional information..."
+                    rows="3"></textarea>
+            </div>
+
+
+            <div class="booking-checkbox">
+                <input type="checkbox" id="licenseConfirmation" required>
+
+                <label for="licenseConfirmation">
+                    I confirm that I meet the legal driving requirements
+                    and hold a valid driving license.
+                </label>
+            </div>
+
+
+            <button type="submit" class="auth-submit">
+                Confirm Booking →
+            </button>
+
+            <p id="bookingMessage" class="auth-message"></p>
+
+        </form>
+
+    </div>
+
+
+    <script src="js/main.js"></script>
+    <script src="js/booking.js"></script>
+
+</body>
+</html>

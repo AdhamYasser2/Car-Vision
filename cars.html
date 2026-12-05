@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CarVision | Explore Cars</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+    <!-- CarVision AI Chatbot -->
+
+<div class="chatbot-container">
+
+    <button id="chatbotToggle" class="chatbot-toggle">
+        ✦
+    </button>
+
+    <div id="chatbotWindow" class="chatbot-window hidden">
+
+        <div class="chatbot-header">
+
+            <div>
+                <h3>CarVision AI</h3>
+                <p>Your Smart Car Assistant</p>
+            </div>
+
+            <button id="closeChat">×</button>
+
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+
+            <div class="bot-message">
+                Hello! I'm CarVision AI.
+                I can help you explore cars, compare models,
+                and find the right car for your needs.
+                How can I help you today?
+            </div>
+
+        </div>
+
+        <div class="chat-suggestions">
+
+            <button class="suggestion">Recommend a car</button>
+
+            <button class="suggestion">Compare cars</button>
+
+            <button class="suggestion">Electric cars</button>
+
+        </div>
+
+        <div class="chat-input-area">
+
+            <input
+                type="text"
+                id="chatInput"
+                placeholder="Ask me anything..."
+            >
+
+            <button id="sendMessage">➤</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/chatbot.js"></script>
+
+    <!-- Navigation Bar -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            CAR<span>VISION</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            
+        </nav>
+
+        <a href="signup.html" class="nav-button">Sign Up</a>
+
+    </header>
+
+
+    <!-- Page Heading -->
+
+    <section class="cars-header">
+
+        <p>DISCOVER YOUR NEXT RIDE</p>
+
+        <h1>EXPLORE <span>CARS.</span></h1>
+
+        <h3>
+            Find the perfect car that matches your style and lifestyle.
+        </h3>
+
+    </section>
+
+
+    <!-- Search Section -->
+
+    <section class="search-section">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by brand or model..."
+        >
+
+        <select id="categoryFilter">
+
+            <option value="all">All Categories</option>
+
+            <option value="Electric">Electric Cars</option>
+
+            <option value="Sport">Sport Cars</option>
+
+            <option value="SUV">SUV</option>
+
+             <option value="Sedan">Sedan</option>
+
+        </select>
+
+        <button onclick="displayCars()">Search</button>
+
+    </section>
+
+
+    <!-- Cars Section -->
+
+    <section class="cars-section">
+       
+
+        <div id="carsContainer" class="cars-container">
+
+        </div>
+
+    </section>
+
+
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>

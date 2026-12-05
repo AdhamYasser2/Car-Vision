@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CarVision | Car Details</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- CarVision AI Chatbot -->
+
+<div class="chatbot-container">
+
+    <button id="chatbotToggle" class="chatbot-toggle">
+        ✦
+    </button>
+
+    <div id="chatbotWindow" class="chatbot-window hidden">
+
+        <div class="chatbot-header">
+
+            <div>
+                <h3>CarVision AI</h3>
+                <p>Your Smart Car Assistant</p>
+            </div>
+
+            <button id="closeChat">×</button>
+
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+
+            <div class="bot-message">
+                Hello! I'm CarVision AI.
+                I can help you explore cars, compare models,
+                and find the right car for your needs.
+                How can I help you today?
+            </div>
+
+        </div>
+
+        <div class="chat-suggestions">
+
+            <button class="suggestion">Recommend a car</button>
+
+            <button class="suggestion">Compare cars</button>
+
+            <button class="suggestion">Electric cars</button>
+
+        </div>
+
+        <div class="chat-input-area">
+
+            <input
+                type="text"
+                id="chatInput"
+                placeholder="Ask me anything..."
+            >
+
+            <button id="sendMessage">➤</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/chatbot.js"></script>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="logo">CAR<span>VISION</span></div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="cars.html">Explore Cars</a>
+           
+        </nav>
+
+        <a href="signup.html" class="nav-button">Sign Up</a>
+
+    </header>
+
+
+    <section class="details-section">
+
+        <div class="details-image">
+            <img id="carImage" src="" alt="Car Image">
+        </div>
+
+        <div class="details-info">
+
+            <p id="carCategory" class="car-category"></p>
+
+            <h1 id="carName"></h1>
+
+            <p id="carDescription"></p>
+
+            <h2 id="carPrice"></h2>
+
+            <div class="specifications">
+
+                <div>
+                    <span>Year</span>
+                    <h3 id="carYear"></h3>
+                </div>
+
+                <div>
+                    <span>Transmission</span>
+                    <h3 id="carTransmission"></h3>
+                </div>
+
+                <div>
+                   <span id="engineLabel">Engine Capacity</span>
+                   <h3 id="carEngine"></h3>
+                </div>
+
+                <div>
+                    <span>Horsepower</span>
+                    <h3 id="carHorsepower"></h3>
+                </div>
+
+            </div>
+
+            <button class="primary-btn" onclick="bookTestDrive()">
+                Book a Test Drive →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <script src="js/main.js"></script>
+    <script src="js/details.js"></script>
+
+</body>
+</html>
