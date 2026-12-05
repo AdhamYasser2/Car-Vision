@@ -1,10 +1,20 @@
 const carId = new URLSearchParams(window.location.search).get("id");
 
-const selectedCar = cars.find(function(car) {
-    return car.id === Number(carId);
-});
+let selectedCar = null;
 
-if (selectedCar) {
+carsReady.then(function () {
+
+    selectedCar = cars.find(function (car) {
+        return car.id === Number(carId);
+    });
+
+    if (!selectedCar) {
+
+        document.querySelector(".details-section").innerHTML =
+            "<h2>Car not found!</h2>";
+
+        return;
+    }
 
     document.getElementById("carImage").src = selectedCar.image;
 
@@ -20,46 +30,38 @@ if (selectedCar) {
     document.getElementById("carYear").textContent =
         selectedCar.year;
 
-    document.getElementById("carEngine").textContent =
-        selectedCar.engine;
-
     document.getElementById("carHorsepower").textContent =
         selectedCar.horsepower;
 
     document.getElementById("carTransmission").textContent =
-        selectedCar.transmission;  
+        selectedCar.transmission;
 
-        let engineLabel = document.getElementById("engineLabel");
-let carEngine = document.getElementById("carEngine");
+    let engineLabel = document.getElementById("engineLabel");
+    let carEngine = document.getElementById("carEngine");
 
-if (selectedCar.category === "Electric") {
+    if (selectedCar.category === "Electric") {
 
-    engineLabel.textContent = "Battery Capacity";
+        engineLabel.textContent = "Battery Capacity";
 
-    carEngine.textContent = selectedCar.batteryCapacity;
+        carEngine.textContent = selectedCar.batteryCapacity;
 
-} else {
+    } else {
 
-    engineLabel.textContent = "Engine Capacity";
+        engineLabel.textContent = "Engine Capacity";
 
-    carEngine.textContent = selectedCar.engine;
+        carEngine.textContent = selectedCar.engine;
 
-}
+    }
 
     document.getElementById("carDescription").textContent =
         "Discover more about this " + selectedCar.brand + " " +
         selectedCar.model + " and book your test drive with CarVision.";
 
-} else {
-
-    document.querySelector(".details-section").innerHTML =
-        "<h2>Car not found!</h2>";
-
-}
+});
 
 
 function bookTestDrive() {
 
-    window.location.href = `test-drive.html?id=${selectedCar.id}`;
+    window.location.href = `test-drive.html?id=${carId}`;
 
 }

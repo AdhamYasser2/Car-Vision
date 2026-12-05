@@ -1,3 +1,8 @@
+// API Settings
+
+const API_URL = "http://127.0.0.1:5001/api/v1";
+
+
 // Get HTML Elements
 
 const signupTab = document.getElementById("signupTab");
@@ -33,28 +38,54 @@ loginTab.addEventListener("click", function () {
 });
 
 
+// Show a message
+
+function showMessage(element, text, color) {
+    element.textContent = text;
+    element.style.color = color;
+}
+
+
 // Sign Up Form
 
-signupForm.addEventListener("submit", function (event) {
+signupForm.addEventListener("submit", async function (event) {
 
     event.preventDefault();
+
+    let message = document.getElementById("signupMessage");
 
     let password = document.getElementById("signupPassword").value;
 
     let confirmPassword = document.getElementById("confirmPassword").value;
 
-    let message = document.getElementById("signupMessage");
-
     if (password !== confirmPassword) {
+        showMessage(message, "Passwords do not match!", "#f87171");
+        return;
+    }
 
-        message.textContent = "Passwords do not match!";
-        message.style.color = "#f87171";
+    try {
 
-    } else {
+        let response = await fetch(API_URL + "/auth/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                full_name: document.getElementById("fullName").value,
+                email: document.getElementById("signupEmail").value,
+                password: password
+            })
+        });
 
-        message.textContent = "Your information is valid!";
-        message.style.color = "#4ade80";
+        let data = await response.json();
 
+        if (response.ok) {
+            showMessage(message, "Account created! You can log in now.", "#4ade80");
+            signupForm.reset();
+        } else {
+            showMessage(message, data.error, "#f87171");
+        }
+
+    } catch (error) {
+        showMessage(message, "Server is not reachable.", "#f87171");
     }
 
 });
@@ -62,14 +93,38 @@ signupForm.addEventListener("submit", function (event) {
 
 // Login Form
 
-loginForm.addEventListener("submit", function (event) {
+loginForm.addEventListener("submit", async function (event) {
 
     event.preventDefault();
 
     let message = document.getElementById("loginMessage");
 
-    message.textContent = "Login form is ready to connect to the backend.";
+    try {
 
-    message.style.color = "#00D4FF";
+        let response = await fetch(API_URL + "/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                email: document.getElementById("loginEmail").value,
+                password: document.getElementById("loginPassword").value
+            })
+        });
+
+        let data = await response.json();
+
+        if (response.ok) {
+            localStorage.setItem("token", data.token);
+            localStorage.setItem("user", JSON.stringify(data.user));
+            showMessage(message, "Welcome back, " + data.user.full_name + "!", "#4ade80");
+            setTimeout(function () {
+                window.location.href = "cars.html";
+            }, 1000);
+        } else {
+            showMessage(message, data.error, "#f87171");
+        }
+
+    } catch (error) {
+        showMessage(message, "Server is not reachable.", "#f87171");
+    }
 
 });

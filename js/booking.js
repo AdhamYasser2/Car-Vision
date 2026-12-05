@@ -2,32 +2,35 @@
 
 const bookingCarId = new URLSearchParams(window.location.search).get("id");
 
+let bookingCar = null;
 
-// Find Selected Car
 
-const bookingCar = cars.find(function(car) {
-    return car.id === Number(bookingCarId);
+// Find and Display Selected Car
+
+carsReady.then(function () {
+
+    bookingCar = cars.find(function (car) {
+        return car.id === Number(bookingCarId);
+    });
+
+    if (bookingCar) {
+
+        document.getElementById("selectedCarName").textContent =
+            bookingCar.brand + " " + bookingCar.model;
+
+        document.getElementById("selectedCarPrice").textContent =
+            "EGP " + bookingCar.price.toLocaleString("en-US");
+
+    } else {
+
+        document.getElementById("selectedCarName").textContent =
+            "Car not found";
+
+        document.getElementById("selectedCarPrice").textContent = "";
+
+    }
+
 });
-
-
-// Display Selected Car
-
-if (bookingCar) {
-
-    document.getElementById("selectedCarName").textContent =
-        bookingCar.brand + " " + bookingCar.model;
-
-    document.getElementById("selectedCarPrice").textContent =
-        "EGP " + bookingCar.price.toLocaleString("en-US");
-
-} else {
-
-    document.getElementById("selectedCarName").textContent =
-        "Car not found";
-
-    document.getElementById("selectedCarPrice").textContent = "";
-
-}
 
 
 // Prevent Selecting Past Dates
@@ -45,48 +48,58 @@ document.getElementById("testDate").min = localDate;
 
 const testDriveForm = document.getElementById("testDriveForm");
 
-testDriveForm.addEventListener("submit", function(event) {
+testDriveForm.addEventListener("submit", async function (event) {
 
     event.preventDefault();
 
-    let customerName = document.getElementById("customerName").value;
-
-    let testDate = document.getElementById("testDate").value;
-
-    let testTime = document.getElementById("testTime").value;
-
-    let showroom = document.getElementById("showroom").value;
-
     let message = document.getElementById("bookingMessage");
 
+    let token = localStorage.getItem("token");
 
-    if (!bookingCar) {
-
-        message.textContent = "Please select a valid car.";
-
+    if (!token) {
+        message.textContent = "Please log in first to book a test drive.";
         message.style.color = "#f87171";
-
         return;
     }
 
+    if (!bookingCar) {
+        message.textContent = "Please select a valid car.";
+        message.style.color = "#f87171";
+        return;
+    }
 
-    message.textContent =
-        "Your test drive request has been submitted! " +
-        "Thank you, " + customerName + ".";
+    try {
 
-    message.style.color = "#4ade80";
+        let response = await fetch(API_URL + "/bookings", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+            },
+            body: JSON.stringify({
+                car_id: bookingCar.id,
+                showroom: document.getElementById("showroom").value,
+                test_date: document.getElementById("testDate").value,
+                test_time: document.getElementById("testTime").value,
+                phone: document.getElementById("customerPhone").value,
+                special_requests: document.getElementById("specialRequests").value
+            })
+        });
 
+        let data = await response.json();
 
-    console.log("Test Drive Booking:");
+        if (response.ok) {
+            message.textContent = "Your test drive request has been submitted! Booking #" + data.id;
+            message.style.color = "#4ade80";
+            testDriveForm.reset();
+        } else {
+            message.textContent = data.error;
+            message.style.color = "#f87171";
+        }
 
-    console.log("Car:", bookingCar.brand, bookingCar.model);
-
-    console.log("Customer:", customerName);
-
-    console.log("Date:", testDate);
-
-    console.log("Time:", testTime);
-
-    console.log("Showroom:", showroom);
+    } catch (error) {
+        message.textContent = "Server is not reachable.";
+        message.style.color = "#f87171";
+    }
 
 });

@@ -1,3 +1,8 @@
+// API Settings
+
+const API_URL = "http://127.0.0.1:5001/api/v1";
+
+
 // Explore Cars Function
 
 function exploreCars() {
@@ -5,129 +10,20 @@ function exploreCars() {
 }
 
 
-// Cars Data
+// Cars Data (loaded from the backend)
 
-let cars = [
+let cars = [];
 
-    {
-        id: 1,
-        brand: "Nissan",
-        model: "Sunny",
-        category: "Sedan",
-        price: 800000,
-        year: 2026,
-        image: "images/sunny.png",
-        engine: "1500 CC",
-        horsepower: "108 HP",
-        transmission: "Automatic",
-    },
-
-    {
-        id: 2,
-        brand: "Hyundai",
-        model: "Accent RB",
-        category: "Sedan",
-        price: 780000,
-        year: 2026,
-        image: "images/accent.png",
-        engine: "1600 CC",
-        horsepower: "125 HP",
-        transmission: "Automatic",
-    },
-
-    {
-        id: 3,
-        brand: "BYD",
-        model: "Atto 3",
-        category: "Electric",
-        price: 1683400,
-        year: 2026,
-        image: "images/atto.png",
-        batteryCapacity: "60.5 KWH",
-        horsepower: "201 HP",
-        transmission: "Automatic",
-    },
-
-    {
-        id: 4,
-        brand: "Chery",
-        model: "Arrizo 5",
-        category: "Sedan",
-        price: 700000,
-        year: 2026,
-        image: "images/arrizo.png",
-        engine: "1500 CC",
-        horsepower: "115 HP",
-        transmission: "Automatic",
-    },
-
-    {
-        id: 5,
-        brand: "MG",
-        model: "7",
-        category: "Sedan",
-        price: 1750000,
-        year: 2026,
-        image: "images/mg.png",
-        engine: "1500 CC",
-        horsepower: "185 HP",
-        transmission: "Automatic",
-    },
-
-    {
-        id: 6,
-        brand: "Chery",
-        model: "Tiggo 4 Pro",
-        category: "SUV",
-        price: 950000,
-        year: 2026,
-        image: "images/tiggo.png",
-        engine: "1500 CC",
-        horsepower: "111 HP",
-        transmission: "Automatic",
-    },
-
-    {
-        id: 7,
-        brand: "Hyundai",
-        model: "Tucson",
-        category: "SUV",
-        price: 1500000,
-        year: 2026,
-        image: "images/tucson.png",
-        engine: "1600 CC",
-        horsepower: "180 HP",
-        transmission: "Automatic",
-    },
-
-    {
-        id: 8,
-        brand: "GAC",
-        model: "Empow",
-        category: "Sport",
-        price: 1095000,
-        year: 2027,
-        image: "images/empow.png",
-        engine: "1500 CC",
-        horsepower: "170 HP",
-        transmission: "Automatic",
-
-    },
-
-    {
-        id: 9,
-        brand: "BYD",
-        model: "Song Plus",
-        category: "Electric",
-        price: 1500000,
-        year: 2026,
-        image: "images/song plus.png",
-        batteryCapacity: "87.04 KWH",
-        horsepower: "218 HP",
-        transmission: "Automatic",
-    }
-
-];
+const carsReady = fetch(API_URL + "/cars?per_page=50")
+    .then(function (response) {
+        return response.json();
+    })
+    .then(function (result) {
+        cars = result.data;
+    })
+    .catch(function () {
+        cars = [];
+    });
 
 
 // Display Cars
@@ -147,7 +43,7 @@ function displayCars() {
 
     let categoryValue = categoryFilter.value;
 
-    let filteredCars = cars.filter(function(car) {
+    let filteredCars = cars.filter(function (car) {
 
         let matchesSearch =
             car.brand.toLowerCase().includes(searchValue) ||
@@ -160,11 +56,7 @@ function displayCars() {
 
     });
 
-
     container.innerHTML = "";
-
-
-    // Check if cars exist
 
     if (filteredCars.length === 0) {
 
@@ -173,10 +65,7 @@ function displayCars() {
         return;
     }
 
-
-    // Create Car Cards
-
-    filteredCars.forEach(function(car) {
+    filteredCars.forEach(function (car) {
 
         container.innerHTML += `
 
@@ -221,9 +110,11 @@ function viewCar(id) {
 
 if (document.getElementById("carsContainer")) {
 
-    displayCars();
+    carsReady.then(displayCars);
 
 }
+
+
 // Hero Cars Slideshow
 
 let currentHeroCar = 0;
@@ -234,28 +125,33 @@ function startHeroSlideshow() {
 
     if (!heroImage) return;
 
-    // Show the first car
-    heroImage.src = cars[0].image;
+    carsReady.then(function () {
 
-    setInterval(function () {
+        if (cars.length === 0) return;
 
-        heroImage.classList.add("changing");
+        heroImage.src = cars[0].image;
 
-        setTimeout(function () {
+        setInterval(function () {
 
-            currentHeroCar++;
+            heroImage.classList.add("changing");
 
-            if (currentHeroCar >= cars.length) {
-                currentHeroCar = 0;
-            }
+            setTimeout(function () {
 
-            heroImage.src = cars[currentHeroCar].image;
+                currentHeroCar++;
 
-            heroImage.classList.remove("changing");
+                if (currentHeroCar >= cars.length) {
+                    currentHeroCar = 0;
+                }
 
-        }, 600);
+                heroImage.src = cars[currentHeroCar].image;
 
-    }, 3500);
+                heroImage.classList.remove("changing");
+
+            }, 600);
+
+        }, 3500);
+
+    });
 }
 
 startHeroSlideshow();
