@@ -8,6 +8,7 @@ import pymysql
 from dotenv import load_dotenv
 from flask import Flask, g, jsonify, request
 from flask_cors import CORS
+from werkzeug.exceptions import HTTPException
 
 load_dotenv()
 app = Flask(__name__)
@@ -97,8 +98,11 @@ def health():
 def list_cars():
     search = request.args.get("search", "").strip()
     category = request.args.get("category", "all")
-    page = max(int(request.args.get("page", 1)), 1)
-    per_page = min(max(int(request.args.get("per_page", 9)), 1), 50)
+    try:
+        page = max(int(request.args.get("page", 1)), 1)
+        per_page = min(max(int(request.args.get("per_page", 9)), 1), 50)
+    except ValueError:
+        return error("page and per_page must be numbers", 400)
     where, params = [], []
     if search:
         where.append("(b.name LIKE %s OR c.model LIKE %s)")
@@ -178,6 +182,11 @@ def not_found(_):
     return error("Not found", 404)
 
 
+@app.errorhandler(HTTPException)
+def http_error(e):
+    return error(e.name, e.code)
+
+
 @app.errorhandler(Exception)
 def server_error(e):
     app.logger.exception(e)
@@ -185,4 +194,4 @@ def server_error(e):
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5001)
+    app.run(port=5001)
