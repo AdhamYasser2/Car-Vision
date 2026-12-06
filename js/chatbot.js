@@ -7,6 +7,21 @@ const sendMessage = document.getElementById("sendMessage");
 const chatMessages = document.getElementById("chatMessages");
 
 
+// Chat API Settings
+
+// Same origin when Flask serves the site, local API when the HTML is opened
+// straight from disk.
+const CHAT_URL = window.location.protocol === "file:"
+    ? "http://127.0.0.1:5001/api/v1/chat"
+    : "/api/v1/chat";
+
+// How many messages of history we send back with each question
+const MAX_HISTORY = 6;
+
+let history = [];
+let waiting = false;
+
+
 // Open Chatbot
 
 chatbotToggle.addEventListener("click", function() {
@@ -35,6 +50,45 @@ function addMessage(message, sender) {
 
     chatMessages.scrollTop = chatMessages.scrollHeight;
 
+    return messageDiv;
+
+}
+
+
+// Ask the backend (which talks to Gemini)
+
+function askChatbot(message, replyBox) {
+
+    fetch(CHAT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: message, history: history })
+    })
+        .then(function(response) {
+            return response.json().then(function(body) {
+                if (!response.ok) {
+                    throw new Error(body.error || "Request failed");
+                }
+                return body;
+            });
+        })
+        .then(function(body) {
+            replyBox.textContent = body.reply;
+            history.push({ role: "user", text: message });
+            history.push({ role: "model", text: body.reply });
+            history = history.slice(-MAX_HISTORY);
+        })
+        .catch(function() {
+            replyBox.textContent =
+                "Sorry, I can't reach the assistant right now. Please try again in a moment.";
+        })
+        .then(function() {
+            waiting = false;
+            sendMessage.disabled = false;
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            chatInput.focus();
+        });
+
 }
 
 
@@ -44,7 +98,7 @@ function sendUserMessage() {
 
     let message = chatInput.value.trim();
 
-    if (message === "") {
+    if (message === "" || waiting) {
         return;
     }
 
@@ -52,16 +106,12 @@ function sendUserMessage() {
 
     chatInput.value = "";
 
-    // Temporary response until Gemini is connected
+    let replyBox = addMessage("...", "bot");
 
-    setTimeout(function() {
+    waiting = true;
+    sendMessage.disabled = true;
 
-        addMessage(
-            "Thanks for your question! Gemini AI will be connected soon.",
-            "bot"
-        );
-
-    }, 700);
+    askChatbot(message, replyBox);
 
 }
 
