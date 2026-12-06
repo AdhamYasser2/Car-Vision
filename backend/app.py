@@ -6,7 +6,7 @@ import bcrypt
 import jwt
 import pymysql
 from dotenv import load_dotenv
-from flask import Flask, g, jsonify, request
+from flask import Flask, g, jsonify, request, send_from_directory
 from flask_cors import CORS
 from werkzeug.exceptions import HTTPException
 
@@ -14,6 +14,13 @@ load_dotenv()
 app = Flask(__name__)
 CORS(app)
 JWT_SECRET = os.getenv("JWT_SECRET")
+
+FRONTEND_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+FRONTEND_PAGES = {
+    "index.html", "cars.html", "car-details.html",
+    "test-drive.html", "signup.html", "admin.html",
+}
+FRONTEND_FOLDERS = ("css/", "js/", "images/")
 
 
 def db():
@@ -31,6 +38,7 @@ def db():
     ca = os.getenv("DB_SSL_CA")
     if ca:
         kwargs["ssl_ca"] = ca
+    if ca or os.getenv("DB_SSL") == "1":
         kwargs["ssl_verify_cert"] = True
         kwargs["ssl_verify_identity"] = True
     return pymysql.connect(**kwargs)
@@ -101,6 +109,18 @@ def car_json(r):
 @app.get("/api/health")
 def health():
     return jsonify({"status": "ok"})
+
+
+@app.get("/")
+def home():
+    return send_from_directory(FRONTEND_DIR, "index.html")
+
+
+@app.get("/<path:filename>")
+def frontend_file(filename):
+    if filename in FRONTEND_PAGES or filename.startswith(FRONTEND_FOLDERS):
+        return send_from_directory(FRONTEND_DIR, filename)
+    return error("Not found", 404)
 
 
 @app.get("/api/v1/cars")

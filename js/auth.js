@@ -1,6 +1,10 @@
 // API Settings
 
-const API_URL = "http://127.0.0.1:5001/api/v1";
+// Same origin when Flask serves the site, local API when the HTML is opened
+// straight from disk.
+const API_URL = window.location.protocol === "file:"
+    ? "http://127.0.0.1:5001/api/v1"
+    : "/api/v1";
 
 
 // Get HTML Elements
