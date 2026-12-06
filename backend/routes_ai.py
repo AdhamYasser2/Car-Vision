@@ -9,16 +9,17 @@ from flask import jsonify, request
 from app import app, error, query, CAR_SQL, car_json
 
 
-# Gemini API docs: https://ai.google.dev/gemini-api/docs/text-generation
-# REST reference:  https://aistudio.google.com/api-reference/interactions-api/create-interaction
-# gemini-4-hydrogen is the current model that is free on the free tier.
+# Gemini API reference: https://ai.google.dev/api/generate-content
+# Model list and pricing: https://ai.google.dev/gemini-api/docs/models
+# gemini-3.8-flash is a current Flash model and it is free on the free tier.
 
-GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
-DEFAULT_MODEL = "gemini-4-hydrogen"
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
+DEFAULT_MODEL = "gemini-3.8-flash"
 
 MAX_MESSAGE_CHARS = 500
 MAX_HISTORY_TURNS = 6
 TIMEOUT_SECONDS = 20
+DETAIL_CHARS = 400
 
 # Small in-memory limit so a public page cannot burn the Gemini quota.
 RATE_LIMIT = 60
@@ -54,8 +55,8 @@ def system_prompt():
     return SYSTEM_PROMPT + "\n".join(catalogue_lines())
 
 
-def build_input(message, history):
-    steps = []
+def build_contents(message, history):
+    contents = []
     for turn in history[-MAX_HISTORY_TURNS:]:
         if not isinstance(turn, dict):
             continue
@@ -63,39 +64,33 @@ def build_input(message, history):
         text = (turn.get("text") or "").strip()
         if not text or role not in ("user", "model"):
             continue
-        steps.append({
-            "type": "user_input" if role == "user" else "model_output",
-            "content": [{"type": "text", "text": text[:MAX_MESSAGE_CHARS]}],
+        contents.append({
+            "role": role,
+            "parts": [{"text": text[:MAX_MESSAGE_CHARS]}],
         })
     # The conversation has to start with the user, so drop leading bot turns.
-    while steps and steps[0]["type"] == "model_output":
-        steps.pop(0)
-    steps.append({"type": "user_input", "content": [{"type": "text", "text": message}]})
-    return steps
+    while contents and contents[0]["role"] == "model":
+        contents.pop(0)
+    contents.append({"role": "user", "parts": [{"text": message}]})
+    return contents
 
 
 def reply_text(data):
-    for step in data.get("steps") or []:
-        if step.get("type") != "model_output":
-            continue
-        parts = [block.get("text", "") for block in step.get("content") or []
-                 if block.get("type") == "text"]
-        text = "".join(parts).strip()
-        if text:
-            return text
-    return ""
+    candidates = data.get("candidates") or []
+    if not candidates:
+        return ""
+    parts = (candidates[0].get("content") or {}).get("parts") or []
+    return "".join(part.get("text", "") for part in parts).strip()
 
 
-def ask_gemini(api_key, model, steps, instructions):
+def ask_gemini(api_key, model, contents, instructions):
     body = {
-        "model": model,
-        "input": steps,
-        "system_instruction": instructions,
-        "generation_config": {"max_output_tokens": 300, "thinking_level": "low"},
-        "store": False,
+        "systemInstruction": {"parts": [{"text": instructions}]},
+        "contents": contents,
+        "generationConfig": {"maxOutputTokens": 300},
     }
     req = urllib.request.Request(
-        GEMINI_URL,
+        GEMINI_URL.format(model),
         data=json.dumps(body).encode("utf-8"),
         headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
         method="POST",
@@ -144,10 +139,24 @@ def chat():
 
     try:
         reply = ask_gemini(api_key, os.getenv("GEMINI_MODEL", DEFAULT_MODEL),
-                           build_input(message, history), system_prompt())
+                           build_contents(message, history), system_prompt())
+    except urllib.error.HTTPError as exc:
+        # Google answered with an error: keep its message so the cause is visible.
+        try:
+            detail = exc.read().decode("utf-8", "replace")
+        except Exception:
+            detail = str(exc)
+        app.logger.warning("Gemini HTTP %s: %s", exc.code, detail[:DETAIL_CHARS])
+        return jsonify({
+            "error": "The assistant is unavailable right now, please try again",
+            "detail": detail[:DETAIL_CHARS],
+        }), 502
     except (urllib.error.URLError, TimeoutError, ValueError) as exc:
         app.logger.warning("Gemini request failed: %s", exc)
-        return error("The assistant is unavailable right now, please try again", 502)
+        return jsonify({
+            "error": "The assistant is unavailable right now, please try again",
+            "detail": str(exc)[:DETAIL_CHARS],
+        }), 502
 
     if not reply:
         return error("The assistant did not return an answer, please try again", 502)
